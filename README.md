@@ -1,6 +1,8 @@
 # SecurityVaults · Memoria del proyecto (M0379)
 
-Plataforma web de laboratorios con retos: el usuario inicia sesión, elige un sistema (Ubuntu, Kali, Windows, Parrot u otros que añada el admin), usa su máquina desde el navegador (Proxmox + Apache Guacamole + MySQL) y supera 5 retos. Estética oscura tipo Hack The Box, con base azul, blanco y negro.
+Plataforma web de laboratorios con retos: el usuario inicia sesión, elige un sistema (Ubuntu, Kali, Windows, Parrot u otros que añada el admin (miembros del grupo)), usa su máquina desde el navegador (Proxmox + NetBird + MySQL) y supera 5 retos. Estética oscura tipo Hack The Box, con base azul, blanco y negro.
+
+Documentación completa pantalla a pantalla en Notion: https://app.notion.com/p/4023bc2c695a81b4a18ee1bd11fc62ee
 
 ## Semana 13-19 octubre · A2 Diseño de la aplicación web
 
@@ -11,12 +13,13 @@ Plataforma web de laboratorios con retos: el usuario inicia sesión, elige un si
 | Registro | Primera vez | Alta sin depender del admin (rol usuario) |
 | Catálogo de sistemas | En el Dashboard | Elegir Ubuntu, Kali, Windows, Parrot u otros activos |
 | Una máquina por sesión | Al solicitar | Controlar recursos de Proxmox |
+| Acceso remoto con NetBird | Cuando la VM está lista | RDP o SSH desde el navegador, sin Apache ni clientes extra |
 | Duración máxima 60 min | Durante la sesión | Cuenta atrás, aviso a 5 min y cierre automático |
 | 5 retos por máquina | Al arrancar la VM | Uno por nivel (1 a 5) del sistema elegido |
 | Puntuación | Al validar una flag | 10, 15, 20, 25 y 30 pts = 100 pts máx. por sistema |
 | Pistas | Si el usuario se atasca | Cuestan 50 pts del saldo; 1 por reto |
 | Mi progreso y ranking | Cuando quiera | Puntos por sistema, saldo, historial y top 5 |
-| Observar sesión (admin) | Durante las sesiones | Ver escritorio, retos, pistas y registro en solo lectura |
+| Observar sesión (admin) | Durante las sesiones | Ver retos, pistas y registro de actividad; conexión opcional a la VM por NetBird |
 | Forzar cierre, cerrar web, bloquear | Abuso o fallo | Control del admin sobre cualquier usuario |
 | Gestión de retos y sistemas (admin) | Antes de abrir | Crear retos (sistema + nivel) y activar sistemas con 5 niveles |
 
@@ -27,10 +30,12 @@ Plataforma web de laboratorios con retos: el usuario inicia sesión, elige un si
 - Una pista cuesta 50 pts (configurable), se compra con confirmación, solo si el saldo es ≥ 50, y es una por reto.
 - Un sistema solo se activa si tiene 5 retos activos, uno por nivel. Si hay varios del mismo nivel, la sesión sortea uno.
 - Si el admin cierra la sesión o se agotan los 60 min, el usuario conserva los puntos ya conseguidos.
+- Al terminar una sesión se borra la VM y su peer de NetBird, y la contraseña temporal deja de valer.
 
 ### 3. Entregables
-- Diseño en draw.io: mapa del sitio, mapa de navegabilidad, navegabilidad explicada, funcionalidades y reglas, guía de estilo y medidas, 12 pantallas, estados, plan de pruebas y arquitectura.
-- Archivos: `diseno/SecurityVaults_HTB_mockup.drawio`, `diseno/SecurityVaults_guia_estilo.drawio`, `diseno/SecurityVaults_arquitectura.drawio` (subir a mano).
+- Diseño en draw.io (20 páginas): mapa del sitio, mapa de navegabilidad, navegabilidad explicada, funcionalidades y reglas, guía de estilo y medidas, 12 pantallas, estados, plan de pruebas y arquitectura.
+- Archivo: `diseno/SecurityVaults_DEFINITIVO_v2.drawio` (subir a mano).
+- Documentación en Notion: https://app.notion.com/p/4023bc2c695a81b4a18ee1bd11fc62ee
 - Enlace a la herramienta online: _(añadir)_
 
 ### 4. Estilo y medidas
@@ -63,9 +68,11 @@ Escala de fuentes: 26 título de página, 22 título de pantalla, 20 valor de ta
 ### 5. Arquitectura de infraestructura
 - PVE-01 (Proxmox VE) con tres redes: vmbr0 (externa), vmbr1 (servicios) y vmbr2 (laboratorio).
 - FW-01: VM Linux mínima como firewall/router; reenvía el 443 hacia nginx.
-- SRV-01 (vmbr1): nginx + backend, MySQL (solo local) y guacd.
-- TEMP-01 … TEMP-0N (vmbr2): una VM temporal por sesión, clonada de TPL-UBUNTU, TPL-KALI, TPL-WIN11 o TPL-PARROT. Cupo inicial: 1 sesión (dimensionamiento pendiente).
-- Política: el laboratorio no inicia conexiones hacia servicios, administración ni red del aula; Internet bloqueado. Los retos viven dentro de cada VM.
+- SRV-01 (vmbr1): nginx + backend, MySQL (solo local) y servidor de control de NetBird (Management, Signal y Relay), autohospedado o NetBird Cloud (por decidir).
+- TEMP-01 … TEMP-0N (vmbr2): una VM temporal por sesión, clonada de TPL-UBUNTU, TPL-KALI, TPL-WIN11 o TPL-PARROT, con agente NetBird y RDP/SSH activados. Cupo inicial: 1 sesión (dimensionamiento pendiente).
+- Acceso del usuario: el backend crea en NetBird una clave de un solo uso y una política usuario → su VM; el usuario abre RDP o SSH con el cliente de navegador de NetBird.
+- Política: el laboratorio solo habla con SRV-01 y solo para NetBird; el resto hacia servicios, administración y red del aula, bloqueado. Internet bloqueado. Los retos viven dentro de cada VM.
+- Sin Apache: Guacamole se sustituye por NetBird.
 
 ### 6. Rutas
 Usuario: /login · /registro · /dashboard · /progreso · /sesion/preparando · /sesion/activa · /sesion/finalizada
@@ -75,18 +82,19 @@ Admin: /admin · /admin/usuarios · /admin/observar · /admin/retos · /admin/re
 1. Anónimo abre /dashboard → Login.
 2. Anónimo se registra → rol usuario.
 3. Usuario entra → Dashboard con 4 sistemas y duración máxima 60 min.
-4. Elige Kali → sesión con los 5 retos de Kali.
-5. Pide 2.ª máquina → aviso.
-6. Resuelve los 5 retos → 100 pts, sin pasar de 100.
-7. Flag incorrecta → error y registro.
-8. Pista con saldo ≥ 50 y con saldo < 50.
-9. Pasan 60 min → cierre automático.
-10. Usuario abre /admin → denegado.
-11. Admin entra → Panel admin directo.
-12. Admin observa la sesión (solo lectura).
-13. Admin fuerza cierre → el usuario ve el aviso.
-14. Admin crea reto y activa sistema con 5 niveles.
-15. Admin bloquea usuario.
+4. Elige Kali → sesión con los 5 retos de Kali y datos de conexión de NetBird.
+5. Abre el escritorio (RDP) y la terminal (SSH) desde el navegador.
+6. Pide 2.ª máquina → aviso.
+7. Resuelve los 5 retos → 100 pts, sin pasar de 100.
+8. Flag incorrecta → error y registro.
+9. Pista con saldo ≥ 50 y con saldo < 50.
+10. Pasan 60 min → cierre automático; la VM y su peer de NetBird desaparecen.
+11. Usuario abre /admin → denegado.
+12. Admin entra → Panel admin directo.
+13. Admin supervisa la sesión (retos y registro) y se conecta por NetBird.
+14. Admin fuerza cierre → el usuario ve el aviso.
+15. Admin crea reto y activa sistema con 5 niveles.
+16. Admin bloquea usuario.
 
 ## Estructura del repositorio
 - `memoria/` documentación semanal
