@@ -1,0 +1,8 @@
+:root{
+  --bg:#000000; --panel:#0B1220; --panel-2:#121C30; --border:#24324D;
+  --accent:#2563EB; --text:#FFFFFF; --text-2:#9AA7BD; --admin:#93C5FD; --danger:#DC3C3C;
+  --radius:6px; --font:Helvetica, Arial, sans-serif;
+  --fs-page:26px; --fs-screen:22px; --fs-card:20px; --fs-block:14px; --fs-btn:13px; --fs-body:12px; --fs-aux:11px; --fs-chip:10px;
+  --navbar-h:56px; --btn-h:44px; --input-h:40px; --card-h:76px; --row-h:50px;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--fs-body)}
