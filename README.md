@@ -39,7 +39,7 @@ Documentación completa pantalla a pantalla en Notion: https://app.notion.com/p/
 - Enlace a la herramienta online: _(añadir)_
 
 ### 4. Estilo y medidas
-Tipografía única: Helvetica (alternativa web: Arial). Lienzo 1440 × 900 px.
+Tipografía: familia IBM Plex (Sans para títulos y texto, Mono para datos técnicos), con Arial como alternativa. Lienzo 1440 × 900 px.
 | Uso | HEX |
 |---|---|
 | Fondo | #000000 |
@@ -63,7 +63,7 @@ Tipografía única: Helvetica (alternativa web: Arial). Lienzo 1440 × 900 px.
 | Botón principal | 360 × 44 |
 | Fila de tabla | 820 × 50 |
 
-Escala de fuentes: 26 título de página, 22 título de pantalla, 20 valor de tarjeta, 14 bloque, 13 botón, 12 cuerpo, 11 auxiliar, 10 chips. Las variables CSS están en `diseno/tokens.css`.
+Escala de fuentes (en el diseño en px y en la web en rem): título de página 26 px o 1,625 rem en Bold, título de pantalla 22 px o 1,375 rem en SemiBold, valor de tarjeta 20 px o 1,25 rem en SemiBold, bloque 14 px o 0,875 rem en SemiBold, botón 13 px o 0,8125 rem en SemiBold, cuerpo 12 px o 0,75 rem en Regular, auxiliar 11 px o 0,6875 rem en Regular, etiquetas 10 px o 0,625 rem en SemiBold. Los datos técnicos (flags, IP, contraseña temporal) van en IBM Plex Mono Regular. Las variables CSS están en `diseno/tokens.css`.
 
 ### 5. Arquitectura de infraestructura
 - PVE-01 (Proxmox VE) con tres redes: vmbr0 (externa), vmbr1 (servicios) y vmbr2 (laboratorio).

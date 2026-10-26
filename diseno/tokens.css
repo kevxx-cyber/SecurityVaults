@@ -1,8 +1,14 @@
 :root{
   --bg:#000000; --panel:#0B1220; --panel-2:#121C30; --border:#24324D;
   --accent:#2563EB; --text:#FFFFFF; --text-2:#9AA7BD; --admin:#93C5FD; --danger:#DC3C3C;
-  --radius:6px; --font:Helvetica, Arial, sans-serif;
-  --fs-page:26px; --fs-screen:22px; --fs-card:20px; --fs-block:14px; --fs-btn:13px; --fs-body:12px; --fs-aux:11px; --fs-chip:10px;
+  --radius:6px;
+  --font-sans:"IBM Plex Sans", Arial, sans-serif;
+  --font-mono:"IBM Plex Mono", "Courier New", monospace;
+  --fw-bold:700; --fw-semibold:600; --fw-regular:400;
+  --fs-page:1.625rem; --fs-screen:1.375rem; --fs-card:1.25rem; --fs-block:0.875rem; --fs-btn:0.8125rem; --fs-body:0.75rem; --fs-aux:0.6875rem; --fs-chip:0.625rem;
   --navbar-h:56px; --btn-h:44px; --input-h:40px; --card-h:76px; --row-h:50px;
 }
-body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--fs-body)}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-weight:var(--fw-regular);font-size:var(--fs-body)}
+h1{font-size:var(--fs-page);font-weight:var(--fw-bold)}
+h2{font-size:var(--fs-screen);font-weight:var(--fw-semibold)}
+code,.flag,.ip{font-family:var(--font-mono)}
