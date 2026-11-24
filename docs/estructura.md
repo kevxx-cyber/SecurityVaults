@@ -1,6 +1,6 @@
 # Estructura del proyecto
 
-Esta es la organización que vamos a seguir para que cada parte de SecurityVaults esté en su sitio. Está basada en la estructura que ya tenemos planteada en Notion.
+Esta es la organización que vamos a seguir para que cada parte de SecurityVaults esté en su sitio. Está basada en lo que tenemos planteado para la aplicación.
 
 | Carpeta | Uso |
 | --- | --- |
@@ -12,7 +12,7 @@ Esta es la organización que vamos a seguir para que cada parte de SecurityVault
 | `src/controladores/` | Reciben las acciones de la web y coordinan lo que debe hacerse. |
 | `src/includes/` | Partes comunes de las páginas. |
 | `sql/` | Tablas, datos iniciales, funciones, triggers, vistas y procedimientos de MariaDB. |
-| `diseno/` | Referencias del diseño. |
+| `diseño/` | Referencias del diseño, colores y tipografías. |
 | `storage/logs/` | Registros internos de la aplicación. |
 | `tests/` | Pruebas del proyecto. |
 
