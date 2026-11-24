@@ -13,7 +13,7 @@ La plataforma se apoyará en nuestra infraestructura de Proxmox. Las máquinas d
 - Al terminar, la máquina temporal se eliminará y se guardará el progreso del usuario.
 - El administrador podrá gestionar usuarios, sistemas, retos y sesiones.
 
-Algunos detalles, como la forma definitiva de conexión a las máquinas y la posible ampliación del tiempo, todavía están por cerrar.
+La forma en la que se mostrará el laboratorio desde la web todavía está pendiente de decidir y probar.
 
 ## Con qué lo estamos preparando
 
@@ -21,7 +21,7 @@ Algunos detalles, como la forma definitiva de conexión a las máquinas y la pos
 - **HTML, CSS y JavaScript** para las pantallas.
 - **Nginx** para publicar la aplicación.
 - **MariaDB** para guardar usuarios, retos, sesiones y puntuaciones.
-- **PDO** para conectar PHP con la base de datos.
+- **PDO** para conectar PHP con MariaDB.
 - **Proxmox VE** para gestionar las máquinas de prácticas.
 - **Git y GitHub** para guardar los cambios y continuar desde distintos ordenadores.
 
@@ -32,7 +32,7 @@ Algunos detalles, como la forma definitiva de conexión a las máquinas y la pos
 | `public/` | Las páginas y archivos que se pueden abrir desde el navegador. |
 | `src/` | La parte interna de PHP: configuración, sesiones, servicios y controladores. |
 | `sql/` | Los archivos para preparar y actualizar la base de datos MariaDB. |
-| `diseno/` | Colores, tipografías y otros detalles del diseño. |
+| `diseño/` | Colores, tipografías y otros detalles del diseño. |
 | `docs/` | Explicaciones y decisiones importantes del proyecto. |
 | `storage/` | Archivos internos, como los registros de la aplicación. |
 | `tests/` | Pruebas que vayamos creando. |
@@ -41,9 +41,11 @@ La estructura está preparada, pero todavía no significa que esas partes estén
 
 ## Diseño
 
-El mockup y la explicación de las pantallas están en Notion. En GitHub guardamos también los estilos de referencia en [diseno/tokens.css](diseno/tokens.css).
+El mockup y la explicación de las pantallas están en Notion. En GitHub guardamos los valores de diseño que reutilizaremos en la web, como los colores, las tipografías y algunas medidas.
 
-[Ver el diseño en Notion](https://app.notion.com/p/4223bc2c695a80a29559d65197c155d8)
+- [Archivo de estilos: diseño/tokens.css](dise%C3%B1o/tokens.css)
+- [Arquitectura del proyecto en Notion](https://app.notion.com/p/4223bc2c695a80a29559d65197c155d8)
+- [Diseño y explicación de las pantallas](https://app.notion.com/p/d5a3bc2c695a82399ae1013cfaab249d)
 
 ## Estado del proyecto
 
