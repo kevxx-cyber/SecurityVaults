@@ -1,95 +1,69 @@
 # SecurityVaults
 
-SecurityVaults es una plataforma para practicar ciberseguridad con máquinas virtuales preparadas para cada usuario. La idea es que cada persona pueda elegir un laboratorio, resolver cinco retos y practicar sin tocar las máquinas de los demás.
+SecurityVaults es una plataforma para practicar ciberseguridad en laboratorios aislados. Cada usuario podrá elegir un sistema, iniciar una sesión y resolver cinco retos sin afectar al trabajo de los demás.
 
-El proyecto está pensado para funcionar sobre nuestra infraestructura de Proxmox. Cuando termina una sesión, la máquina temporal se elimina para dejar libres los recursos.
+La plataforma se apoyará en nuestra infraestructura de Proxmox. Las máquinas de prácticas serán temporales y se eliminarán al terminar la sesión para dejar libres los recursos.
 
-## Cómo funcionará la plataforma
+## Cómo funcionará
 
 - Cada usuario podrá registrarse e iniciar sesión.
-- Al entrar verá los laboratorios que estén disponibles.
-- Podrá pedir una máquina virtual para practicar. Cada usuario tendrá como máximo una sesión activa.
-- Cada laboratorio tendrá cinco retos, de dificultad creciente.
-- Los retos darán 10, 15, 20, 25 y 30 puntos. En total se podrán conseguir 100 puntos por sistema.
-- La duración prevista de una sesión es de 60 minutos. El sistema avisará cuando queden cinco minutos.
-- Las pistas tendrán un coste de 50 puntos del saldo y habrá una por reto.
-- Al acabar la sesión, la máquina temporal se eliminará. Los puntos conseguidos se guardarán.
-- El administrador podrá gestionar usuarios, sistemas y retos, además de revisar las sesiones y cerrarlas cuando haga falta.
+- Desde la web podrá elegir un laboratorio disponible y solicitar su máquina.
+- Cada laboratorio tendrá cinco retos.
+- La duración prevista de una sesión será de 60 minutos.
+- Al terminar, la máquina temporal se eliminará y se guardará el progreso del usuario.
+- El administrador podrá gestionar usuarios, sistemas, retos y sesiones.
 
-Un sistema solo se podrá ofrecer cuando tenga sus cinco niveles de retos preparados. La posibilidad de ampliar el tiempo de una sesión todavía está pendiente de concretar.
+Algunos detalles, como la forma definitiva de conexión a las máquinas y la posible ampliación del tiempo, todavía están por cerrar.
 
-## Diseño de la web
+## Con qué lo estamos preparando
 
-El diseño de las pantallas está documentado en Notion. Allí tenemos el mockup, los colores, los apartados de la web y el recorrido que seguirá el usuario.
+- **PHP** para la parte interna de la web.
+- **HTML, CSS y JavaScript** para las pantallas.
+- **Nginx** para publicar la aplicación.
+- **MariaDB** para guardar usuarios, retos, sesiones y puntuaciones.
+- **PDO** para conectar PHP con la base de datos.
+- **Proxmox VE** para gestionar las máquinas de prácticas.
+- **Git y GitHub** para guardar los cambios y continuar desde distintos ordenadores.
 
-[Consultar el mockup y su explicación en Notion](https://app.notion.com/p/4223bc2c695a80a29559d65197c155d8)
+## Cómo está organizado
 
-En este repositorio guardamos también los estilos que usaremos como referencia: `diseno/tokens.css`.
+| Carpeta | Qué guardaremos aquí |
+| --- | --- |
+| `public/` | Las páginas y archivos que se pueden abrir desde el navegador. |
+| `src/` | La parte interna de PHP: configuración, sesiones, servicios y controladores. |
+| `sql/` | Los archivos para preparar y actualizar la base de datos MariaDB. |
+| `diseno/` | Colores, tipografías y otros detalles del diseño. |
+| `docs/` | Explicaciones y decisiones importantes del proyecto. |
+| `storage/` | Archivos internos, como los registros de la aplicación. |
+| `tests/` | Pruebas que vayamos creando. |
 
-## Tecnologías
+La estructura está preparada, pero todavía no significa que esas partes estén programadas.
 
-- **PHP:** parte de la web que procesa los datos y las acciones.
-- **HTML, CSS y JavaScript:** pantallas y elementos con los que interactúa el usuario.
-- **Nginx:** servidor que publicará la web.
-- **MariaDB:** base de datos donde guardaremos usuarios, retos, sesiones y puntuaciones.
-- **PDO:** forma de conectar PHP con MariaDB y ejecutar consultas de forma segura.
-- **Proxmox VE:** plataforma donde se crearán y eliminarán las máquinas de laboratorio.
-- **Git y GitHub:** para guardar el código y poder continuar el trabajo desde distintos ordenadores.
+## Diseño
 
-## Nuestra infraestructura
+El mockup y la explicación de las pantallas están en Notion. En GitHub guardamos también los estilos de referencia en [diseno/tokens.css](diseno/tokens.css).
 
-Proxmox está instalado en un ordenador del instituto. La red está separada en varias partes para que los servicios, la administración y los laboratorios no estén todos mezclados.
+[Ver el diseño en Notion](https://app.notion.com/p/4223bc2c695a80a29559d65197c155d8)
 
-| Puente | Uso | Red |
-| --- | --- | --- |
-| vmbr0 | Red física del instituto y conexión del host | 192.168.135.0/24 |
-| vmbr1 | Administración | 10.77.10.0/24 |
-| vmbr2 | Servicios internos | 10.77.20.0/24 |
-| vmbr3 | DMZ, donde irá el servicio web | 10.77.30.0/24 |
-| vmbr4 | Laboratorios temporales | 10.77.40.0/24 |
+## Estado del proyecto
 
-El host Proxmox tiene la dirección 192.168.135.169. Las redes internas se comunican a través de una máquina Debian que hace de router.
+Ahora estamos preparando el repositorio y la infraestructura. El router Debian y algunas máquinas base de Proxmox ya están creados; otros servicios siguen pendientes de configuración.
 
-### Máquinas y servicios
+La web, la API y la integración con MariaDB todavía no están desarrolladas. Iremos añadiendo cada parte cuando esté preparada y comprobada.
 
-| Máquina o servicio | Dirección | Para qué sirve | Estado |
-| --- | --- | --- | --- |
-| SV-Router-IPTables (VM 102) | 10.77.10.1, 10.77.20.1, 10.77.30.1 y 10.77.40.1 en sus redes | Comunica las redes y aplica las reglas de tráfico | Router creado; reglas de iptables a cargo de un compañero |
-| SV-DNS-DHCP (VM 103) | 10.77.20.20 | DNS y DHCP de la red interna | Máquina creada; configuración pendiente de terminar |
-| UbuntuServer (VM 100) | Por definir en la red de servicios/DMZ | Nginx y API de la aplicación | Máquina creada; configuración a cargo de un compañero |
-| MariaDB | 10.77.20.10 | Guardar los datos de la plataforma | Pendiente |
-| Backups | 10.77.20.30 | Copias de seguridad | Pendiente |
-| Wazuh | 10.77.20.40 | Revisar la seguridad y los eventos | Previsto, no instalado |
-| Prometheus / Grafana | 10.77.20.50 / 10.77.20.60 | Ver el estado y los recursos de los servicios | Pendiente |
-| Gestor de laboratorios | 10.77.20.70 | Coordinar la creación de máquinas temporales | Pendiente |
+## Trabajar desde distintos ordenadores
 
-Las direcciones de la tabla son las previstas para cada servicio. Que aparezcan aquí no significa que ya estén instalados o funcionando.
+El repositorio es el punto común para continuar el proyecto desde casa o desde el instituto. Antes de empezar en otro ordenador, descargaremos los últimos cambios; cuando terminemos, guardaremos los nuestros y los subiremos a GitHub.
 
-### Acceso y separación de redes
+Para empezar, se puede clonar el repositorio con:
 
-NetBird se utilizará para que los administradores puedan acceder de forma remota a la infraestructura. Los usuarios de la plataforma no tendrán acceso directo a Proxmox ni a la red de administración.
+```bash
+git clone https://github.com/kevxx-cyber/SecurityVaults.git
+cd SecurityVaults
+```
 
-La forma definitiva en la que los usuarios se conectarán a sus máquinas de prácticas todavía está pendiente de cerrar. No vamos a dar por válida la antigua propuesta de acceso directo mediante NetBird sin revisarla primero.
+El archivo `.env.example` sirve como modelo de configuración. Las contraseñas, claves y archivos `.env` reales no se deben subir a GitHub.
 
-## Tecnologías y estado del trabajo
+---
 
-La infraestructura se está preparando por partes. El router Debian y las máquinas base ya están creados, pero varios servicios internos siguen pendientes. La web y su API también están por desarrollar.
-
-Por eso, este repositorio es ahora mismo la base del proyecto y su documentación de diseño. Iremos añadiendo el código a medida que lo implementemos y probemos.
-
-## Trabajar desde casa y desde el instituto
-
-El ordenador de casa será nuestro entorno principal porque conserva los archivos y las instalaciones. En el ordenador del instituto podremos continuar cuando lo necesitemos, descargando los últimos cambios desde GitHub.
-
-Antes de apagar o cambiar de ordenador, guardaremos los cambios y los subiremos al repositorio. No se deben subir contraseñas, claves ni archivos con datos privados.
-
-## Estado actual
-
-- Diseño de la aplicación: documentado en Notion.
-- Estilos visuales: guardados en `diseno/tokens.css`.
-- Infraestructura de Proxmox: en preparación.
-- Servicios internos: algunos creados y otros pendientes.
-- Aplicación web y API: pendientes de desarrollo.
-- Base de datos MariaDB: pendiente de instalación e integración.
-
-Este README se irá actualizando cuando avancemos y comprobemos nuevas partes del proyecto.
+Este README irá cambiando a medida que avancemos y comprobemos nuevas partes de SecurityVaults.
