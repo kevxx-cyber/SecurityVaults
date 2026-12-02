@@ -24,7 +24,7 @@ sv_page_start('Crear cuenta', 'public', '', 'SECURITYVAULTS / CUENTA / REGISTRO'
         <div><label for="reg-confirm">Repetir contraseña</label><input id="reg-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="12" required data-password-confirm></div>
       </div>
       <div class="strength-wrap"><div class="strength-track"><span data-strength-bar></span></div><p data-strength-text>La contraseña debe tener al menos 12 caracteres.</p></div>
-      <label class="check-label terms-label"><input type="checkbox" name="accept_rules" value="1" required> He leído las normas de uso del laboratorio.</label>
+      <p class="form-note">Las normas de uso del laboratorio se mostrarán aquí cuando estén definidas.</p>
       <button class="button button-full" type="submit">Crear cuenta <span aria-hidden="true">→</span></button>
     </form>
     <p class="auth-switch">¿Ya tienes una cuenta? <a href="<?= sv_url('login.php') ?>">Inicia sesión</a></p>

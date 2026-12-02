@@ -32,7 +32,7 @@ function sv_render_header(string $title, string $section = 'public', string $act
     <body>
       <header class="app-header">
         <a class="brand" href="<?= sv_url('index.php') ?>" aria-label="SecurityVaults, inicio">
-          <span class="brand-mark">SV</span>
+          <img class="brand-logo" src="<?= sv_url('assets/img/logo-securityvaults.svg') ?>" alt="" aria-hidden="true">
           <span class="brand-name">SECURITY<span>VAULTS</span></span>
         </a>
         <?php if ($nav !== []): ?>

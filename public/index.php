@@ -31,4 +31,16 @@ sv_page_start('Inicio', 'public', '', 'SECURITYVAULTS / INICIO');
   <article class="feature-card"><span class="feature-index">02 / LABORATORIOS</span><h2>Retos por niveles</h2><p>Cada sistema tendrá cinco retos y una sesión de duración limitada.</p></article>
   <article class="feature-card"><span class="feature-index">03 / AISLAMIENTO</span><h2>Máquinas temporales</h2><p>Las máquinas se prepararán para las sesiones y se eliminarán al terminar.</p></article>
 </section>
+<section class="home-process">
+  <div class="section-heading"><div><span class="eyebrow">CÓMO FUNCIONA</span><h2>Un laboratorio, paso a paso</h2><p>El recorrido previsto para practicar dentro de un entorno separado.</p></div></div>
+  <div class="process-grid">
+    <article class="process-card"><span>01</span><h3>Accede a tu cuenta</h3><p>Entra en tu espacio y consulta los sistemas disponibles para practicar.</p></article>
+    <article class="process-card"><span>02</span><h3>Elige un sistema</h3><p>Selecciona un laboratorio y solicita una sesión temporal cuando esté disponible.</p></article>
+    <article class="process-card"><span>03</span><h3>Resuelve los retos</h3><p>Completa los cinco niveles y consulta el progreso guardado en tu cuenta.</p></article>
+  </div>
+</section>
+<section class="home-cta">
+  <div><span class="eyebrow">EMPIEZA CUANDO QUIERAS</span><h2>Tu siguiente práctica empieza aquí.</h2><p>Crea tu cuenta para acceder al espacio de alumno.</p></div>
+  <a class="button" href="<?= sv_url('registro.php') ?>">Crear cuenta <span aria-hidden="true">↗</span></a>
+</section>
 <?php sv_page_end(); ?>
