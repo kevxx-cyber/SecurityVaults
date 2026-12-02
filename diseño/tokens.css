@@ -19,12 +19,12 @@
   --font-mono: "IBM Plex Mono", "Courier New", monospace;
 
   /* Medidas que se repiten en las pantallas */
-  --radius: 6px;
-  --navbar-h: 56px;
-  --btn-h: 44px;
-  --input-h: 40px;
-  --card-h: 76px;
-  --row-h: 50px;
+  --radius: 0.375rem;
+  --navbar-h: 3.5rem;
+  --btn-h: 2.75rem;
+  --input-h: 2.5rem;
+  --card-h: 4.75rem;
+  --row-h: 3.125rem;
 }
 
 body {
